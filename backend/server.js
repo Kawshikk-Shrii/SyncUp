@@ -36,6 +36,17 @@ app.use('/', chatRoutes)          // GET/POST /groups/:groupId/messages
 app.get('/health', (_req, res) => res.json({ status: 'ok', service: 'SyncUp API', time: new Date().toISOString() }))
 
 // ── 404 handler ─────────────────────────────────────
+app.get("/", (req, res) => {
+  res.send("SyncUp API is running");
+});
+
+app.get("/api/health", (req, res) => {
+  res.json({
+    ok: true,
+    message: "SyncUp API is running",
+  });
+});
+
 app.use((_req, res) => res.status(404).json({ error: 'Route not found' }))
 
 // ── Error handler ────────────────────────────────────
