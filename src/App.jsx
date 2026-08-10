@@ -3,6 +3,7 @@ import { Toaster } from 'react-hot-toast'
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabaseClient'
 import { syncCurrentUserProfile } from './lib/authProfile'
+import { checkApiHealth } from './lib/api'
 
 import LandingPage from './pages/LandingPage'
 import LoginPage from './pages/LoginPage'
@@ -22,6 +23,8 @@ function App() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    checkApiHealth().catch(() => {})
+
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null)
       setLoading(false)

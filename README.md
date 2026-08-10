@@ -30,11 +30,12 @@ Create `.env` in the project root:
 ```env
 VITE_SUPABASE_URL=https://your-project-ref.supabase.co
 VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
-VITE_API_URL=http://localhost:5000
+VITE_API_URL=https://syncup-backend-2yyb.onrender.com
 
 SUPABASE_URL=https://your-project-ref.supabase.co
 SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
-FRONTEND_URL=http://localhost:5173
+FRONTEND_URL=https://your-vercel-app.vercel.app
+ALLOWED_ORIGINS=https://your-vercel-app.vercel.app
 ```
 
 Never commit `.env` or the Supabase service role key.
