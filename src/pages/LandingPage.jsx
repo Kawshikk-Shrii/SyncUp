@@ -109,7 +109,7 @@ export default function LandingPage({ user }) {
               <span>Student-friendly scheduling for groups and teams</span>
             </div>
 
-            <h1 className="mb-5 text-5xl font-bold leading-[1.05] text-dark sm:text-6xl lg:text-[4rem]">
+            <h1 className="mb-5 text-[clamp(2.25rem,11vw,3rem)] font-bold leading-[1.05] text-dark sm:text-6xl lg:text-[4rem]">
               Find places that work for everyone
             </h1>
 
@@ -131,7 +131,7 @@ export default function LandingPage({ user }) {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.08 }}
-            className="flex w-full flex-1 justify-center lg:relative lg:left-6 lg:top-3 xl:left-10"
+            className="flex w-full flex-1 justify-center lg:relative lg:top-3 xl:left-6 2xl:left-10"
           >
             <SchedulingIllustration />
           </MotionDiv>

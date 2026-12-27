@@ -139,7 +139,7 @@ export default function DashboardPage({ user }) {
               Manage groups, invite members, and turn scattered availability into a clear meeting plan.
             </p>
           </div>
-          <div className="flex flex-col gap-2 sm:flex-row">
+          <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
             <button id="create-group-btn" onClick={openCreate} className="btn-primary">
               Create Group
             </button>
@@ -151,14 +151,14 @@ export default function DashboardPage({ user }) {
       </MotionDiv>
 
       <div className="page-wrapper py-10">
-        <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-4">
+        <div className="mb-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
           {[
             { label: 'My Groups', value: groups.length, accent: 'bg-blue' },
             { label: 'Quick Actions', value: 2, accent: 'bg-mint' },
             { label: 'Availability', value: loading ? '-' : 'Ready', accent: 'bg-yellow' },
             { label: 'Scheduling', value: 'Auto', accent: 'bg-lavender' },
           ].map((item) => (
-            <div key={item.label} className="card p-5">
+            <div key={item.label} className="card p-3 sm:p-5">
               <div className={`mb-4 h-1.5 w-12 rounded-full ${item.accent}`} />
               <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-muted">{item.label}</p>
               <p className="mt-3 text-3xl font-extrabold text-dark">{item.value}</p>
@@ -250,6 +250,11 @@ export default function DashboardPage({ user }) {
                   key={group.id}
                   id={`group-card-${group.id}`}
                   onClick={() => navigate(`/group/${group.id}`)}
+                  role="link"
+                  tabIndex={0}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter') navigate(`/group/${group.id}`)
+                  }}
                   className="group-card group"
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -262,7 +267,7 @@ export default function DashboardPage({ user }) {
                     {groupNameValue.charAt(0).toUpperCase()}
                   </div>
 
-                  <h3 className="mb-1 truncate text-3xl font-bold text-dark">{groupNameValue}</h3>
+                  <h3 className="mb-1 text-3xl font-bold text-dark">{groupNameValue}</h3>
                   <p className="mb-4 text-xs text-muted">
                     ID: <span className="font-mono">{group.id.slice(0, 8)}...</span>
                   </p>
