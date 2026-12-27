@@ -2,16 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import toast from 'react-hot-toast'
 import { supabase } from '../lib/supabaseClient'
 import { apiFetch } from '../lib/api'
-
-function formatMessageTime(value) {
-  const date = new Date(value)
-  return new Intl.DateTimeFormat('en-GB', {
-    hour: 'numeric',
-    minute: '2-digit',
-    day: 'numeric',
-    month: 'short',
-  }).format(date)
-}
+import { formatMessageTime } from '../lib/date'
 
 export default function GroupChat({ groupId, currentUserId }) {
   const [messages, setMessages] = useState([])
